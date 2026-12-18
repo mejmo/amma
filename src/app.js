@@ -189,7 +189,11 @@ function isoInDays(n) { const d = new Date(); d.setDate(d.getDate() + n); return
 
 function normalizeMap(m) {
   if (!m || typeof m !== 'object' || !m.nodes || typeof m.nodes !== 'object' || !m.nodes[m.root]) return null;
+  // Ids end up in HTML attributes and file names, so only plain ids are accepted.
+  const okId = (s) => typeof s === 'string' && /^[\w-]{1,64}$/.test(s);
+  if ((m.id !== undefined && !okId(m.id)) || !Object.keys(m.nodes).every(okId)) return null;
   for (const [id, n] of Object.entries(m.nodes)) {
+    if (!n || typeof n !== 'object') return null;
     n.id = id;
     n.text = typeof n.text === 'string' ? n.text : '';
     n.children = Array.isArray(n.children) ? n.children.filter((c) => m.nodes[c]) : [];

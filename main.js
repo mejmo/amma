@@ -32,6 +32,10 @@ function createWindow() {
     },
   });
 
+  // The window only ever shows the bundled UI: no navigation, no new windows.
+  win.webContents.setWindowOpenHandler(() => ({ action: 'deny' }));
+  win.webContents.on('will-navigate', (e) => e.preventDefault());
+
   win.once('ready-to-show', () => win.show());
   win.loadFile(path.join(__dirname, 'src', 'index.html'));
 

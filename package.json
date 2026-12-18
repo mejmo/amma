@@ -11,8 +11,11 @@
   },
   "license": "MIT",
   "devDependencies": {
-    "electron": "^45.6.1",
-    "electron-builder": "^26.18.0"
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.1"
+  },
+  "overrides": {
+    "tar": "^8.1.10"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",
