@@ -9,7 +9,7 @@
     "mcp": "node mcp/server.mjs",
     "dist": "electron-builder --win"
   },
-  "license": "MIT",
+  "license": "Apache-2.0",
   "devDependencies": {
     "electron": "^45.8.2",
     "electron-builder": "^26.18.1"

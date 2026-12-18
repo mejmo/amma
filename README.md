@@ -15,6 +15,7 @@ Track tasks without Jira, keep notes where they belong, and let Claude file thin
 ![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
 ![Claude](https://img.shields.io/badge/AI-Claude-c86bff?logo=anthropic&logoColor=white)
 ![MCP](https://img.shields.io/badge/MCP-server_included-ff5c9a)
+[![License](https://img.shields.io/badge/License-Apache_2.0-blue)](LICENSE)
 
 <img src="docs/screenshot.png" alt="AmmA showing a Website Redesign mind map" width="100%">
 
@@ -62,5 +63,9 @@ npm start
 ```
 
 `npm run dist` builds the installer locally. Pushing a `v*` tag builds a signed installer and publishes it as a release.
+
+## 📄 License
+
+[Apache License 2.0](LICENSE). Copyright 2026 DevelMagic s.r.o.
 
 <div align="center"><sub>Made by DevelMagic s.r.o.</sub></div>
