@@ -1,73 +1,66 @@
-# AmmA: project mind maps and knowledge store
+<div align="center">
 
-A desktop mind-mapping app for tracking projects without Jira, and for keeping what you know in one place.
+<img src="docs/logo.svg" width="112" alt="AmmA logo">
 
+# AmmA
+
+**Mind maps for your projects and everything you know.**
+
+Track tasks without Jira, keep notes where they belong, and let Claude file things for you.
+
+[![Download for Windows](https://img.shields.io/badge/Download-Windows_installer-8b7bff?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/mejmo/amma/releases/latest)
+
+[![Build](https://github.com/mejmo/amma/actions/workflows/build.yml/badge.svg)](https://github.com/mejmo/amma/actions/workflows/build.yml)
+[![CI](https://github.com/mejmo/amma/actions/workflows/ci.yml/badge.svg)](https://github.com/mejmo/amma/actions/workflows/ci.yml)
+![Electron](https://img.shields.io/badge/Electron-45-47848F?logo=electron&logoColor=white)
+![Claude](https://img.shields.io/badge/AI-Claude-c86bff?logo=anthropic&logoColor=white)
+![MCP](https://img.shields.io/badge/MCP-server_included-ff5c9a)
+
+<img src="docs/screenshot.png" alt="AmmA showing a Website Redesign mind map" width="100%">
+
+</div>
+
+## ✨ Features
+
+- **🗺️ Tasks and knowledge in one map.** Every node is a task (status, priority, due date) or a 💡 note for facts, links and decisions.
+- **📊 Progress at a glance.** Branches roll up the progress of their subtasks, and the sidebar shows every map with its own ring.
+- **✅ Done in one click.** Tick a task right on the node.
+- **⏰ Upcoming deadlines.** Due and overdue tasks across all maps, in one list.
+- **🤖 AI capture.** Press **Ctrl+K**, type anything, and Claude files it in the right map and branch.
+- **🔌 Works with Claude.** The built-in MCP server lets Claude Code and Claude Desktop read and edit your maps, and the app updates live.
+- **⌨️ Keyboard first.** Tab, Enter, Space and the arrow keys build a map without touching the mouse.
+- **💾 Your data stays local.** Maps are plain JSON files in `%APPDATA%\AmmA`. Export to PNG or JSON at any time.
+
+## 🚀 Get started
+
+1. Download the installer from [Releases](https://github.com/mejmo/amma/releases/latest) and run it.
+2. Create a map, select a node and press **Tab** to add ideas.
+3. Optional: add your Claude API key in **AI settings** (the gear icon) to turn on AI capture.
+
+### Connect Claude
+
+```powershell
+claude mcp add amma --scope user -- node "$env:LOCALAPPDATA\Programs\AmmA\resources\app\mcp\server.mjs"
 ```
+
+Then ask things like *"what's overdue in AmmA?"* or *"save to AmmA that the staging DB password rotates every 90 days"*.
+
+## ⌨️ Shortcuts
+
+| Key | Action | Key | Action |
+| --- | --- | --- | --- |
+| **Tab** | Add subtask | **Ctrl+K** | AI capture |
+| **Enter** | Add sibling | **Ctrl+F** | Search |
+| **Space** | Cycle status | **Ctrl+Z / Y** | Undo / redo |
+| **F2** | Rename | **.** | Fit to screen |
+
+## 🛠️ Development
+
+```powershell
 npm install
 npm start
 ```
 
-## Install and release
-- Windows installer: download `AmmA-<version>-windows-x64-setup.exe` from the repository's Releases.
-- Build it locally with `npm run dist` (output in `dist/`).
-- Release: push a tag such as `v1.0.1`. The **Build installer** workflow uses the tag as the app version, builds the NSIS installer and attaches it to that tag's Release. It signs with Azure Artifact Signing when the `AZURE_*` secrets and variables are set, otherwise the build is unsigned.
-- In an installed copy the MCP server is at `%LOCALAPPDATA%\Programs\AmmA\resources\app\mcp\server.mjs` (or under the folder you chose during setup).
+`npm run dist` builds the installer locally. Pushing a `v*` tag builds a signed installer and publishes it as a release.
 
-## Using it
-- A node is either a **task** (status To do / Doing / Done / Blocked, priority, due date, notes) or **knowledge** (a 💡 note: facts, links, ideas, decisions). Switch with **Type** in the side panel.
-- Parent nodes show a progress bar rolled up from their subtasks; knowledge nodes don't count toward progress. The root shows overall %.
-- The sidebar lists all your maps with progress rings and note counts, plus **Upcoming** deadlines (overdue in red).
-- Hover a node and click its **+** to add a subtask. The root has a + on each side.
-- Drag any node to move it anywhere. Its subtasks come along. **Shift+drag** onto another node to re-parent it (drop on its top or bottom edge to reorder instead).
-- Undo a move with **Reset position** in the side panel, or reset every moved node with the **Tidy layout** button next to the zoom controls.
-- Export as PNG or JSON, and import JSON, from the **Export** menu.
-
-## AI capture
-Type anything into the bar at the top of the map (**Ctrl+K**) and press Enter. Claude (`claude-opus-5-5`) reads the outline of all your maps and files the item in the best place. It can also create a new sub-topic or a new map when nothing fits. The new node is selected and highlighted, and Ctrl+Z undoes it.
-
-It needs Claude API credentials, either of:
-- a key pasted into **AI settings** (the gear in the top bar), stored encrypted with your system keychain;
-- `ant auth login`, or the `ANTHROPIC_API_KEY` environment variable.
-
-What is sent to the API: the captured text and an outline of your maps (titles, statuses and the first 100 characters of each node's notes).
-
-## MCP connector
-`mcp/server.mjs` is an MCP server that lets Claude (Claude Code, Claude Desktop, …) read and edit your maps. It works on the same files as the app, and a running app picks up its changes live.
-
-Tools: `list_maps`, `get_map`, `search`, `upcoming`, `create_map`, `add_node`, `add_outline`, `update_node`, `move_node`, `delete_node`, `delete_map`.
-
-Claude Code:
-```
-claude mcp add amma --scope user -- node C:\DEV\claude-projekty\AmmA\mcp\server.mjs
-```
-
-Claude Desktop (`claude_desktop_config.json`):
-```json
-{
-  "mcpServers": {
-    "amma": { "command": "node", "args": ["C:\\DEV\\claude-projekty\\AmmA\\mcp\\server.mjs"] }
-  }
-}
-```
-
-Then ask things like "save to AmmA that our staging DB password rotates every 90 days", "what's overdue in AmmA?", or "add these tasks to the Website Redesign map: …".
-
-## Keys
-
-| Key | Action |
-| --- | --- |
-| Ctrl+K | AI capture |
-| Tab | Add subtask |
-| Enter | Add sibling (while typing a new node: commit and start the next one) |
-| Space | Cycle status (to do → doing → done) |
-| F2 / double-click / start typing | Rename |
-| Del | Delete (Ctrl+Z to undo) |
-| Arrows | Move selection |
-| Ctrl+Z / Ctrl+Y | Undo / redo |
-| Ctrl+F | Search (Enter jumps between hits) |
-| Ctrl+N | New map |
-| . / double-click empty space | Fit to screen |
-| Wheel | Zoom |
-| Right-drag (anywhere) or drag background | Pan the map |
-
-Data is saved automatically as JSON files in `%APPDATA%/AmmA/maps` (set `AMMA_DATA_DIR` to point the MCP server elsewhere).
+<div align="center"><sub>Made by DevelMagic s.r.o.</sub></div>
