@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>AmmA</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="brand">
+        <div class="logo">
+          <svg viewBox="0 0 32 32"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b7bff"/><stop offset="1" stop-color="#ff5c9a"/></linearGradient></defs>
+            <circle cx="16" cy="16" r="5" fill="url(#lg)"/>
+            <g stroke="url(#lg)" stroke-width="2.2" stroke-linecap="round" fill="none"><path d="M20.5 13.5C24 10 25 8 27 7.5"/><path d="M21 17.5c3 1 4 4 6 5"/><path d="M11.5 14C8 11 7 9 5 8.5"/><path d="M11 18.5c-3 1.5-4 4-6 4.5"/></g>
+            <g fill="#fff"><circle cx="27" cy="7.5" r="2"/><circle cx="27" cy="22.5" r="2"/><circle cx="5" cy="8.5" r="2"/><circle cx="5" cy="23" r="2"/></g>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-name">AmmA</div>
+          <div class="brand-sub">Project mind maps</div>
+        </div>
+      </div>
+
+      <button id="newMap" class="btn-primary"></button>
+
+      <div class="section-title">Your maps <span id="mapCount"></span></div>
+      <div id="mapList"></div>
+
+      <div class="section-title">Upcoming</div>
+      <div id="upcoming"></div>
+    </aside>
+
+    <main id="main">
+      <header id="topbar">
+        <div class="crumbs">
+          <div id="mapTitle"></div>
+          <div id="mapStats"></div>
+        </div>
+        <label class="search">
+          <span class="search-ico"></span>
+          <input id="search" placeholder="Search nodes" spellcheck="false">
+          <kbd>Ctrl F</kbd>
+        </label>
+        <div class="tools">
+          <button class="icon-btn" id="undoBtn" title="Undo (Ctrl+Z)"></button>
+          <button class="icon-btn" id="redoBtn" title="Redo (Ctrl+Y)"></button>
+          <button class="icon-btn" id="settingsBtn" title="AI settings"></button>
+          <div class="divider"></div>
+          <div class="menu-wrap">
+            <button class="btn-ghost" id="exportBtn"></button>
+            <div class="menu" id="exportMenu">
+              <button data-act="png"></button>
+              <button data-act="json"></button>
+              <div class="menu-sep"></div>
+              <button data-act="import"></button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div id="canvas">
+        <div id="capture">
+          <span class="cap-ico" id="capIco"></span>
+          <textarea id="capInput" rows="1" spellcheck="false" placeholder="Capture a thought, fact or task. AI files it in the right place"></textarea>
+          <kbd class="cap-kbd">Ctrl K</kbd>
+          <button id="capGo" title="File it (Enter)"></button>
+          <div class="cap-shimmer"></div>
+        </div>
+        <div id="world">
+          <svg id="links"></svg>
+          <div id="nodes"></div>
+        </div>
+
+        <div id="hints">
+          <span><kbd>Tab</kbd> subtask</span>
+          <span><kbd>Enter</kbd> sibling</span>
+          <span><kbd>Space</kbd> status</span>
+          <span><kbd>F2</kbd> rename</span>
+          <span><kbd>Del</kbd> delete</span>
+          <span><kbd>drag</kbd> move</span>
+          <span><kbd>right-drag</kbd> pan</span>
+          <span><kbd>Shift</kbd>+<kbd>drag</kbd> re-parent</span>
+        </div>
+
+        <div id="zoombar">
+          <button class="icon-btn" id="zoomOut" title="Zoom out (-)"></button>
+          <button id="zoomPct" title="Reset zoom">100%</button>
+          <button class="icon-btn" id="zoomIn" title="Zoom in (+)"></button>
+          <div class="divider"></div>
+          <button class="icon-btn" id="fitBtn" title="Fit to screen (.)"></button>
+          <button class="icon-btn" id="tidyBtn" title="Tidy layout: reset all moved nodes"></button>
+        </div>
+
+        <aside id="inspector"></aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <div id="modal"></div>
+  <script src="app.js"></script>
+</body>
+</html>

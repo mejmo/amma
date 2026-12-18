@@ -1,0 +1,26 @@
+{
+  "name": "amma",
+  "productName": "AmmA",
+  "version": "1.0.0",
+  "description": "Beautiful mind maps for tracking your projects",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "mcp": "node mcp/server.mjs",
+    "dist": "electron-builder --win"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "zod": "^4.6.7"
+  },
+  "private": true,
+  "author": {
+    "name": "DevelMagic s.r.o."
+  }
+}

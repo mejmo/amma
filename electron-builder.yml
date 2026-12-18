@@ -1,0 +1,19 @@
+appId: com.develmagic.amma
+productName: AmmA
+# Unpacked so the bundled MCP server (resources/app/mcp/server.mjs) can be run with plain node.
+asar: false
+directories:
+  output: dist
+files:
+  - main.js
+  - preload.js
+  - ai.js
+  - src/**
+  - mcp/**
+  - package.json
+win:
+  target: nsis
+  artifactName: AmmA-${version}-windows-x64-setup.${ext}
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
